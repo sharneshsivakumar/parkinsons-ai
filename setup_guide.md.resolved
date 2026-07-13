@@ -1,0 +1,65 @@
+# Python 3.9 Environment Setup - Complete ✅
+
+## Problem Solved
+You were getting a Pillow installation error because Python 3.14 is too new and doesn't have pre-built wheels for many packages yet.
+
+## Solution Implemented
+Created a new virtual environment using **Python 3.9** which is stable and fully compatible with all your project dependencies.
+
+---
+
+## How to Use Your Project Now
+
+### 1. **Activate the Python 3.9 Virtual Environment**
+Every time you work on this project, run:
+```powershell
+.\venv39\Scripts\activate
+```
+
+You'll see `(venv39)` appear in your terminal prompt.
+
+### 2. **Run Your Flask Application**
+```powershell
+python app.py
+```
+
+### 3. **Deactivate When Done**
+```powershell
+deactivate
+```
+
+---
+
+## What Was Installed
+
+All dependencies from [requirements.txt](file:///c:/Users/ADMIN/Downloads/parkinsons_ai/requirements.txt) are now installed in the `venv39` environment:
+- ✅ Flask==3.0.0
+- ✅ Flask-SQLAlchemy==3.1.1
+- ✅ Flask-Bcrypt==1.0.1
+- ✅ Flask-Login==0.6.3
+- ✅ Flask-WTF==1.2.1
+- ✅ email_validator==2.1.0
+- ✅ **Pillow==11.0.0** (upgraded from 10.1.0 for better compatibility)
+- ✅ python-dotenv==1.0.0
+
+---
+
+## Important Notes
+
+> [!IMPORTANT]
+> Always activate the `venv39` environment before running your application or installing new packages.
+
+> [!TIP]
+> You can delete the old `venv` folder if you want, since you're now using `venv39`.
+
+---
+
+## Quick Reference Commands
+
+| Action | Command |
+|--------|---------|
+| Activate environment | [.\venv39\Scripts\activate](file:///c:/Users/ADMIN/Downloads/parkinsons_ai/venv39/Scripts/activate) |
+| Check Python version | `python --version` |
+| Install new package | `pip install package-name` |
+| Run Flask app | `python app.py` |
+| Deactivate environment | `deactivate` |

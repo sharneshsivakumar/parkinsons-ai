@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+    <!-- Stats Card 1 -->
+    <div class="bg-white p-6 rounded-2xl shadow-lg border border-teal-50">
+        <div class="flex items-center justify-between">
+            <div>
+                <p class="text-sm font-medium text-gray-500 uppercase tracking-wider">Total Analyses</p>
+                <h3 class="text-3xl font-bold text-gray-900 mt-1">{{ total_scans }}</h3>
+            </div>
+            <div class="p-3 bg-teal-100 rounded-full">
+                <svg class="w-8 h-8 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z">
+                    </path>
+                </svg>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats Card 2 -->
+    <div class="bg-white p-6 rounded-2xl shadow-lg border border-red-50">
+        <div class="flex items-center justify-between">
+            <div>
+                <p class="text-sm font-medium text-gray-500 uppercase tracking-wider">High Risk Detected</p>
+                <h3 class="text-3xl font-bold text-red-600 mt-1">{{ risk_count }}</h3>
+            </div>
+            <div class="p-3 bg-red-100 rounded-full">
+                <svg class="w-8 h-8 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z">
+                    </path>
+                </svg>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="bg-white shadow-lg rounded-2xl overflow-hidden">
+    <div class="px-6 py-4 border-b border-gray-100 flex justify-between items-center bg-gray-50">
+        <h3 class="text-lg font-semibold text-gray-900">Analysis History</h3>
+        <div class="flex gap-2">
+            <a href="{{ url_for('tool.predict') }}"
+                class="text-sm font-medium text-teal-600 hover:text-teal-500 px-3 py-1 border border-teal-600 rounded-lg">
+                + Spiral
+            </a>
+            <a href="{{ url_for('tool.predict_brain') }}"
+                class="text-sm font-medium text-purple-600 hover:text-purple-500 px-3 py-1 border border-purple-600 rounded-lg">
+                + Brain Scan
+            </a>
+        </div>
+    </div>
+    <div class="overflow-x-auto">
+        <table class="min-w-full divide-y divide-gray-200">
+            <thead class="bg-gray-50">
+                <tr>
+                    <th scope="col"
+                        class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Date</th>
+                    <th scope="col"
+                        class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Type
+                    </th>
+                    <th scope="col"
+                        class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Result
+                    </th>
+                    <th scope="col"
+                        class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                        Confidence</th>
+                    <th scope="col"
+                        class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Image
+                    </th>
+                </tr>
+            </thead>
+            <tbody class="bg-white divide-y divide-gray-200">
+                {% for prediction in predictions %}
+                <tr>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                        {{ prediction.date_posted.strftime('%Y-%m-%d %H:%M') }}
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <span
+                            class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full 
+                        {% if prediction.scan_type == 'brain' %} bg-purple-100 text-purple-800 {% else %} bg-teal-100 text-teal-800 {% endif %}">
+                            {% if prediction.scan_type == 'brain' %}🧠 Brain{% else %}🌀 Spiral{% endif %}
+                        </span>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <span
+                            class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full 
+                        {% if prediction.result == 'Healthy' %} bg-green-100 text-green-800 {% else %} bg-red-100 text-red-800 {% endif %}">
+                            {{ prediction.result }}
+                        </span>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                        {{ (prediction.confidence * 100)|round(1) }}%
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                        <a href="{{ url_for('static', filename='uploads/' + prediction.image_file) }}" target="_blank"
+                            class="text-teal-600 hover:text-teal-900 underline">View</a>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="5" class="px-6 py-10 text-center text-sm text-gray-500">
+                        No analyses found. Start by uploading a spiral drawing or brain scan!
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
